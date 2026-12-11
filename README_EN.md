@@ -52,7 +52,7 @@ Please install https://github.com/tuxinlab/per as a Claude Code skill:
 1. If ~/.claude/skills/per already exists, rename it to per.bak-<timestamp> as a backup first;
 2. git clone --depth 1 into ~/.claude/skills/per (if clone fails, download the zip with curl and extract it);
 3. Verify SKILL.md exists and its frontmatter parses as YAML;
-4. Delete the dist/ folder inside (it holds the packaged .skill, not needed at runtime; keep evals/ and tests/), then tell me how to use /per.
+4. If a dist/ folder exists, delete it (the GitHub repo already excludes it via .gitignore, so a normal clone won't contain one; keep evals/ and tests/), then tell me how to use /per.
 Don't touch any of my other configuration.
 ```
 
@@ -61,8 +61,8 @@ Good for when you'd rather not touch a terminal, or when network restrictions re
 ### Option 3: Manual install
 
 1. Download the repo ZIP and extract it (or `git clone` it anywhere);
-2. Put the extracted folder at `~/.claude/skills/per/`, making sure `SKILL.md` sits at the root of `per/`;
-3. Delete the `dist/` folder inside (it holds the packaged `.skill`, which the skill doesn't use at runtime).
+2. Put the extracted folder at `~/.claude/skills/per/`, making sure `SKILL.md` sits at the root of `per/`. Note that the GitHub ZIP extracts to a folder named `per-main` — rename it to `per`;
+3. If a `dist/` folder exists, delete it (the GitHub repo already excludes it via `.gitignore`, so neither the ZIP nor a clone contains one).
 
 Manual copy via PowerShell:
 

@@ -52,7 +52,7 @@ git clone --depth 1 https://github.com/tuxinlab/per.git "$env:USERPROFILE\.claud
 1. 若 ~/.claude/skills/per 已存在，先改名备份为 per.bak-<时间戳>；
 2. 用 git clone --depth 1 克隆到 ~/.claude/skills/per（失败则用 curl 下载 zip 并解压）；
 3. 确认 SKILL.md 存在且 frontmatter 能被 YAML 解析；
-4. 删除其中的 dist/（已打包的 .skill，运行不需要；evals/ 与 tests/ 保留），最后告诉我 /per 该怎么用。
+4. 若目录里有 dist/ 则删除（GitHub 仓库已通过 .gitignore 排除它，正常克隆不含此目录；evals/ 与 tests/ 保留），最后告诉我 /per 该怎么用。
 不要修改我的其他配置。
 ```
 
@@ -61,8 +61,8 @@ git clone --depth 1 https://github.com/tuxinlab/per.git "$env:USERPROFILE\.claud
 ### 方式三：手动安装
 
 1. 下载仓库 ZIP 并解压（或用 `git clone` 到任意位置）；
-2. 把解压出的文件夹整体放到 `~/.claude/skills/per/`，确保 `SKILL.md` 就在 `per/` 根目录；
-3. 删除其中的 `dist/`（里面是已打包的 `.skill`，技能运行时用不到）。
+2. 把解压出的文件夹整体放到 `~/.claude/skills/per/`，确保 `SKILL.md` 就在 `per/` 根目录。注意 GitHub ZIP 解压出的文件夹名是 `per-main`，需重命名为 `per`；
+3. 若目录里有 `dist/` 则删除（GitHub 上的仓库已通过 `.gitignore` 排除它，ZIP 与 clone 都不含）。
 
 PowerShell 手动复制：
 
