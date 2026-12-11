@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Local build artifacts
+dist/
+*.skill
+
+# Eval run outputs (results-*.json is the default --out target of trigger_probe.py / plugin eval)
+evals/results-*.json
+evals/*-result*.json
+evals/*report*.html
+
+# PER runtime state written by the skill itself
+.per/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

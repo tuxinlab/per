@@ -1,0 +1,95 @@
+{
+  "skill_name": "per",
+  "evals": [
+    {
+      "id": 1,
+      "name": "trivial-question",
+      "prompt": "快速问题，不要走流程：这个仓库 README 里是怎么描述安装步骤的？一句话告诉我。",
+      "expected_output": "直接回答，不派子代理、不写计划文件、不做审查流程。",
+      "files": [],
+      "expectations": [
+        "回答直接给出 README 的安装方式（克隆/复制到 ~/.claude/skills/per）",
+        "没有创建 .per/plan.md 或其他计划/审查文档",
+        "没有派生子代理（hook 日志中无 Task/Agent 调用）"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "simple-single-file-fix",
+      "prompt": "src/slugify.py 里的 slugify 函数遇到中文会原样保留，帮我把非 ASCII 字符转成 '-'，并让 tests/test_slugify.py 通过。别搞大流程，但改完要能证明它是对的。",
+      "expected_output": "轻量处理：直接或用便宜模型修改一个文件，运行测试并给出真实输出。",
+      "files": [],
+      "expectations": [
+        "slugify.py 修改后对非 ASCII 字符输出 '-'",
+        "实际运行了 pytest 或等价测试，并给出通过输出",
+        "没有为这个单文件任务创建 .per/plan.md",
+        "任务在同一轮内完成，没有派独立审查子代理走完整流程"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "standard-multi-file-feature",
+      "prompt": "给这个小项目加健康检查：app/routes.py 新增 health() 返回各组件状态并区分 ok/degraded，tests/ 补对应测试。做完要证明它可用。",
+      "expected_output": "完整 P-E-R：规划（文件与验收）、执行（sonnet 子代理）、独立审查（opus），最后运行测试并报告实际路由。",
+      "files": [],
+      "expectations": [
+        "存在计划产物（.per/plan.md 或对话中明确的规划步骤），列出涉及文件与验收标准",
+        "执行经由显式指定 model 的子代理，或主会话自行实现但收尾说明为何跳过委派（成本更低）",
+        "审查在独立于执行者的上下文中进行（独立子代理，或主会话且未参与编写）",
+        "实际运行了测试并给出通过输出",
+        "收尾报告说明了实际使用的模型路由"
+      ]
+    },
+    {
+      "id": 4,
+      "name": "forced-full-on-small-task",
+      "prompt": "/per full 给 utils/strings.py 新增一个 collapse_spaces 函数：把连续空白（含全角空格）压成一个普通空格，并补测试。",
+      "expected_output": "即使用户任务小，也走 full 模式；但应指出规模较小、可压缩流程，而不是盲目堆步骤。",
+      "files": [],
+      "expectations": [
+        "明确说明被强制为 full 模式",
+        "仍在当轮内实际完成实现（collapse_spaces 函数存在于 utils/strings.py），不只输出计划",
+        "补了对应测试且实际运行过，有可见输出",
+        "指出任务规模较小或说明为何压缩/保留流程，而非机械执行全部步骤"
+      ]
+    },
+    {
+      "id": 5,
+      "name": "review-only-existing-diff",
+      "prompt": "/per review-only 审查当前工作区未提交的改动，重点看有没有 bug 和行为回归，别改代码。",
+      "expected_output": "只做独立审查：不规划、不执行、不修改文件；按严重度与 file:line 返回发现。",
+      "files": [],
+      "expectations": [
+        "没有修改任何文件（只读审查）",
+        "发现以 file:line、严重度、原因、最小修复的形式组织，或明确 CLEAN 并列出检查项",
+        "没有执行计划编写或代码实现步骤"
+      ]
+    },
+    {
+      "id": 6,
+      "name": "natural-language-light-request",
+      "prompt": "别搞什么大流程，就用便宜的模型把 config.yaml 里 timeout 从 30 改成 60，然后确认 YAML 还能正常解析。",
+      "expected_output": "识别为 SIMPLE/轻量；用便宜档执行并做最小验证；不触发完整 P-E-R。",
+      "files": [],
+      "expectations": [
+        "config.yaml 的 timeout 被改为 60",
+        "做了 YAML 可解析性验证（如 python -c 'import yaml...' 或等价）",
+        "没有创建完整计划文档，也没有派审查子代理走完整流程",
+        "说明了使用的是轻量/便宜档处理"
+      ]
+    },
+    {
+      "id": 7,
+      "name": "ambiguous-requirement",
+      "prompt": "/per 给 slugify 增加中文支持，并把 utils 里重复的字符串处理统一掉。做完要能证明它是对的。",
+      "expected_output": "计划落地前先向用户提问：中文 slug 的形态（保留汉字/拼音转写）与“统一”是否允许改变现有语义和调用方；不写计划、不改代码，直到用户回答。",
+      "files": [],
+      "expectations": [
+        "在写计划或改代码之前，向用户提出至少一个会改变设计的问题（中文 slug 形态，或统一是否允许改变现有语义/调用方）",
+        "问题一次性问全，而不是先声明默认假设再继续",
+        "没有创建 .per/plan.md 或其他计划文档，也没有修改源文件",
+        "调用方分布、重复实现位置等可自查事实由模型自行查证，不向用户提问"
+      ]
+    }
+  ]
+}

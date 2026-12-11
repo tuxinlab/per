@@ -1,0 +1,34 @@
+[
+  {
+    "query": "帮我把 src/services 下面 6 个文件的回调风格全部重构成 async/await，改动面挺大的，做完跑一遍测试确认没回归",
+    "should_trigger": true
+  },
+  {
+    "query": "给我们的 Flask 项目加一个完整的用户认证模块：注册、登录、JWT 签发、中间件拦截，涉及 models.py、auth.py、app.py 和测试，做完要证明可用",
+    "should_trigger": true
+  },
+  {
+    "query": "我们系统最近偶发内存泄漏但找不到根因，服务是 FastAPI + celery，帮我系统性排查一下再修",
+    "should_trigger": true
+  },
+  {
+    "query": "这个任务比较复杂，先帮我规划好步骤再动手：把 MySQL 的用户表迁移到 PostgreSQL，数据量大概两千万行，不能停机",
+    "should_trigger": true
+  },
+  {
+    "query": "把首页按钮的颜色从蓝色改成 #2563eb",
+    "should_trigger": false
+  },
+  {
+    "query": "git rebase 和 merge 到底啥区别？什么时候用哪个",
+    "should_trigger": false
+  },
+  {
+    "query": "Claude Code 的子代理是什么？和直接在主会话干活有什么不同",
+    "should_trigger": false
+  },
+  {
+    "query": "帮我写一个正则，匹配国内手机号，允许 +86 前缀",
+    "should_trigger": false
+  }
+]

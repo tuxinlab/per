@@ -1,0 +1,8 @@
+schema_version: "1.1"
+name: simple-single-file-fix
+context:
+  scaffold_script: scaffold.sh
+execution:
+  model: opus
+  timeout_seconds: 1500
+  max_turns: 40
