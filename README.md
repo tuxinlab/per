@@ -32,13 +32,13 @@ PER 就是把这条分界线写下来，并在每次任务开始时判断「这�
 Git Bash / macOS / Linux：
 
 ```bash
-git clone --depth 1 https://github.com/你的用户名/per.git ~/.claude/skills/per
+git clone --depth 1 https://github.com/tuxinlab/per.git ~/.claude/skills/per
 ```
 
 Windows PowerShell：
 
 ```powershell
-git clone --depth 1 https://github.com/你的用户名/per.git "$env:USERPROFILE\.claude\skills\per"
+git clone --depth 1 https://github.com/tuxinlab/per.git "$env:USERPROFILE\.claude\skills\per"
 ```
 
 若目录已存在，先删除或改名再执行。没有 git 时用方式三。
@@ -48,11 +48,11 @@ git clone --depth 1 https://github.com/你的用户名/per.git "$env:USERPROFILE
 把下面整段复制给任意 Claude Code 会话：
 
 ```
-请把 https://github.com/你的用户名/per 安装为 Claude Code 技能：
+请把 https://github.com/tuxinlab/per 安装为 Claude Code 技能：
 1. 若 ~/.claude/skills/per 已存在，先改名备份为 per.bak-<时间戳>；
 2. 用 git clone --depth 1 克隆到 ~/.claude/skills/per（失败则用 curl 下载 zip 并解压）；
 3. 确认 SKILL.md 存在且 frontmatter 能被 YAML 解析；
-4. 删除目录下的 dist/ 与 evals/ 以外的构建产物，最后告诉我 /per 该怎么用。
+4. 删除其中的 dist/（已打包的 .skill，运行不需要；evals/ 与 tests/ 保留），最后告诉我 /per 该怎么用。
 不要修改我的其他配置。
 ```
 
@@ -208,7 +208,7 @@ A：不能保证——内置 Explore/Plan 跟随父模型。PER 的 scout 用 `g
 A：不会预校验，首次请求才报错。所以 PER 要求显式传别名、失败时降一档并如实说明。
 
 **Q：降一档「降级」一定更差吗？**
-A：不一定，甚至可能完全不同。别名只是标签，很多环境把它们映射到不同厂商的模型（例如本机 `opus`→deepseek、`sonnet`→deepseek-economy、`haiku`→glm、`fable`→kimi）。所以「降一档」只是成本启发式，**不是能力保证**；降级后必须重新验证输出，不能相信档位名称。
+A：不一定，甚至可能完全不同。别名只是标签，很多环境把它们映射到不同厂商的模型（例如某些环境里 `opus`→deepseek、`sonnet`→deepseek-economy、`haiku`→glm、`fable`→kimi）。所以「降一档」只是成本启发式，**不是能力保证**；降级后必须重新验证输出，不能相信档位名称。
 
 **Q：审查一定要独立子代理吗？**
 A：STANDARD 可接受你本人审查（你毕竟不是写代码的人）；COMPLEX / CRITICAL 需要独立审查子代理，必要时第二个不同视角的审查者。
@@ -221,6 +221,12 @@ A：正常现象。superpowers 通过 SessionStart hook 注入会话级规则（
 
 **Q：运行超时了，算失败吗？**
 A：不算。超时只说明这次运行被截断，必须报告「被截断」及其留下的状态，不能改写成「完成」或「测试失败」。
+
+---
+
+## 反馈与贡献
+
+遇到问题或有改进建议，欢迎在 [Issues](https://github.com/tuxinlab/per/issues) 提出。提交 PR 前请先跑发布前自检（`validate_models.py` + `pytest`），改动 SKILL.md 行为时同步更新中英两份 README 与 `references/`。
 
 ---
 

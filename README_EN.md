@@ -32,13 +32,13 @@ Any one of the three options below. In all cases the install target is `~/.claud
 Git Bash / macOS / Linux:
 
 ```bash
-git clone --depth 1 https://github.com/your-username/per.git ~/.claude/skills/per
+git clone --depth 1 https://github.com/tuxinlab/per.git ~/.claude/skills/per
 ```
 
 Windows PowerShell:
 
 ```powershell
-git clone --depth 1 https://github.com/your-username/per.git "$env:USERPROFILE\.claude\skills\per"
+git clone --depth 1 https://github.com/tuxinlab/per.git "$env:USERPROFILE\.claude\skills\per"
 ```
 
 If the directory already exists, delete or rename it first. Use Option 3 if you don't have git.
@@ -48,11 +48,11 @@ If the directory already exists, delete or rename it first. Use Option 3 if you 
 Paste the whole block below into any Claude Code session:
 
 ```
-Please install https://github.com/your-username/per as a Claude Code skill:
+Please install https://github.com/tuxinlab/per as a Claude Code skill:
 1. If ~/.claude/skills/per already exists, rename it to per.bak-<timestamp> as a backup first;
 2. git clone --depth 1 into ~/.claude/skills/per (if clone fails, download the zip with curl and extract it);
 3. Verify SKILL.md exists and its frontmatter parses as YAML;
-4. Remove build artifacts in the directory except dist/ and evals/, then tell me how to use /per.
+4. Delete the dist/ folder inside (it holds the packaged .skill, not needed at runtime; keep evals/ and tests/), then tell me how to use /per.
 Don't touch any of my other configuration.
 ```
 
@@ -208,7 +208,7 @@ A: Not guaranteed — built-in Explore/Plan follow the parent model. PER's scout
 A: No pre-validation; the error surfaces only on the first request. That's why PER requires explicit aliases, downgrades one tier on failure, and says so honestly.
 
 **Q: Is a one-tier "downgrade" always worse?**
-A: Not necessarily — it may be a completely different model. Aliases are just labels, and many environments map them to models from different vendors (for example, on one machine `opus` maps to deepseek, `sonnet` to deepseek-economy, `haiku` to glm, and `fable` to kimi). So "one tier down" is only a cost heuristic, **not a capability guarantee**; after any downgrade you must re-verify the output — never trust tier names.
+A: Not necessarily — it may be a completely different model. Aliases are just labels, and many environments map them to models from different vendors (for example, in some environments `opus` maps to deepseek, `sonnet` to deepseek-economy, `haiku` to glm, and `fable` to kimi). So "one tier down" is only a cost heuristic, **not a capability guarantee**; after any downgrade you must re-verify the output — never trust tier names.
 
 **Q: Does review always need an independent subagent?**
 A: STANDARD accepts review by you personally (you weren't the one writing the code, after all); COMPLEX / CRITICAL require an independent review subagent, and where needed a second reviewer with a different perspective.
@@ -221,6 +221,12 @@ A: Expected behavior. superpowers injects session-level rules via a SessionStart
 
 **Q: Does a timeout count as failure?**
 A: No. A timeout only means that run was truncated; you must report "truncated" along with the state it leaves behind — never rewrite it as "complete" or "test failure."
+
+---
+
+## Feedback & Contributing
+
+Issues and improvement suggestions are welcome — open one at [Issues](https://github.com/tuxinlab/per/issues). Before sending a PR, run the pre-release checks (`validate_models.py` + `pytest`), and keep both READMEs and `references/` in sync when you change SKILL.md behavior.
 
 ---
 
